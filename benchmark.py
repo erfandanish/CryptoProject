@@ -156,24 +156,58 @@ def plot(results):
 
     os.makedirs("results", exist_ok=True)
 
-    labels = list(TEST_SIZES.keys())
+    labels = ["1 KB", "100 KB", "1 MB"]
 
-    lfsr_enc = [r["enc_time"]*1000 for r in results if r["algorithm"] == "LFSR Stream Cipher"]
-    aes_enc  = [r["enc_time"]*1000 for r in results if r["algorithm"] == "AES Block Cipher"]
+    def get(algo, key):
+        return [r[key] * 1000 if "time" in key else r[key]
+                for r in results if r["algorithm"] == algo]
 
-    x = range(len(labels))
-
+    # ─────────────────────────────
+    # GRAPH 1: ENCRYPTION TIME
+    # ─────────────────────────────
     plt.figure()
-    plt.plot(labels, lfsr_enc, marker="o", label="LFSR")
-    plt.plot(labels, aes_enc, marker="o", label="AES")
+
+    plt.plot(labels, get("LFSR Stream Cipher", "enc_time"), marker="o", label="LFSR Encrypt")
+    plt.plot(labels, get("AES Block Cipher", "enc_time"), marker="o", label="AES Encrypt")
+
     plt.title("Encryption Time Comparison")
     plt.ylabel("Time (ms)")
-    plt.legend()
     plt.grid()
+    plt.legend()
     plt.savefig("results/encryption_time.png")
     plt.close()
 
-    print("[+] Graph saved → results/encryption_time.png")
+    # ─────────────────────────────
+    # GRAPH 2: DECRYPTION TIME
+    # ─────────────────────────────
+    plt.figure()
+
+    plt.plot(labels, get("LFSR Stream Cipher", "dec_time"), marker="o", label="LFSR Decrypt")
+    plt.plot(labels, get("AES Block Cipher", "dec_time"), marker="o", label="AES Decrypt")
+
+    plt.title("Decryption Time Comparison")
+    plt.ylabel("Time (ms)")
+    plt.grid()
+    plt.legend()
+    plt.savefig("results/decryption_time.png")
+    plt.close()
+
+    # ─────────────────────────────
+    # GRAPH 3: THROUGHPUT
+    # ─────────────────────────────
+    plt.figure()
+
+    plt.plot(labels, get("LFSR Stream Cipher", "enc_throughput"), marker="o", label="LFSR Throughput")
+    plt.plot(labels, get("AES Block Cipher", "enc_throughput"), marker="o", label="AES Throughput")
+
+    plt.title("Throughput Comparison")
+    plt.ylabel("MB/s")
+    plt.grid()
+    plt.legend()
+    plt.savefig("results/throughput.png")
+    plt.close()
+
+    print("[+] Graphs saved → results/")
 
 
 # ─────────────────────────────────────────────

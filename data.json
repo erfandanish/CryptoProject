@@ -1,0 +1,62 @@
+[
+  {
+    "algorithm": "LFSR Stream Cipher",
+    "size_bytes": 1024,
+    "enc_time": 0.004595400000350007,
+    "dec_time": 0.004580233333096355,
+    "enc_throughput": 0.2125087043403448,
+    "dec_throughput": 0.21321239093725794,
+    "correct": true,
+    "file": "1 KB"
+  },
+  {
+    "algorithm": "AES Block Cipher",
+    "size_bytes": 1024,
+    "enc_time": 1.763333360334703e-05,
+    "dec_time": 1.7266666570018668e-05,
+    "enc_throughput": 55.38161540904756,
+    "dec_throughput": 56.55767406174822,
+    "correct": true,
+    "file": "1 KB"
+  },
+  {
+    "algorithm": "LFSR Stream Cipher",
+    "size_bytes": 102400,
+    "enc_time": 0.45417016666639637,
+    "dec_time": 0.4496310333333895,
+    "enc_throughput": 0.21502127873522764,
+    "dec_throughput": 0.21719197021614492,
+    "correct": true,
+    "file": "100 KB"
+  },
+  {
+    "algorithm": "AES Block Cipher",
+    "size_bytes": 102400,
+    "enc_time": 0.0002624666664511703,
+    "dec_time": 0.00023206666658855588,
+    "enc_throughput": 372.0710569475996,
+    "dec_throughput": 420.81118945505557,
+    "correct": true,
+    "file": "100 KB"
+  },
+  {
+    "algorithm": "LFSR Stream Cipher",
+    "size_bytes": 1048576,
+    "enc_time": 4.590472600000187,
+    "dec_time": 4.592438133333114,
+    "enc_throughput": 0.21784249403862233,
+    "dec_throughput": 0.2177492588831495,
+    "correct": true,
+    "file": "1 MB"
+  },
+  {
+    "algorithm": "AES Block Cipher",
+    "size_bytes": 1048576,
+    "enc_time": 0.0029429333335428964,
+    "dec_time": 0.0029313000001517744,
+    "enc_throughput": 339.797027884466,
+    "dec_throughput": 341.1455667956957,
+    "correct": true,
+    "file": "1 MB"
+  }
+]
